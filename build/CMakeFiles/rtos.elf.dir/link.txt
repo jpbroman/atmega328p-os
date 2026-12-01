@@ -1,1 +1,0 @@
-/usr/bin/avr-gcc -mmcu=atmega328p CMakeFiles/rtos.elf.dir/arch/avr/context.S.o CMakeFiles/rtos.elf.dir/examples/blink.c.o CMakeFiles/rtos.elf.dir/hal/hal_avr.c.o CMakeFiles/rtos.elf.dir/kernel/scheduler.c.o CMakeFiles/rtos.elf.dir/kernel/sync.c.o -o rtos.elf 

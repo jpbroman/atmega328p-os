@@ -45,6 +45,23 @@ make
 
 Firmware finns i `build/rtos.elf`.
 
+## Testa
+
+Logiktesterna körs med en vanlig C-kompilator och behöver ingen AVR-hårdvara:
+
+```sh
+./test.sh
+```
+
+Eller:
+
+```sh
+make test
+```
+
+Testerna verifierar task 1 vid 30 och 60 sekunder samt LED:ns tänd- och
+släcktidpunkter vid 60, 62, 120 och 122 sekunder.
+
 ## Flasha
 
 ```sh
