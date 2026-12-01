@@ -20,3 +20,6 @@ cmake -S . -B build
 cmake --build build
 cmake --build build --target deploy
 ```
+
+## Example
+examples/blink.c prints tick every 30s and lights onboard LED for 2s every 60s.
