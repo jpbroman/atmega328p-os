@@ -1,7 +1,7 @@
 #include "hal/hal.h"
 int main(void){
     hal_init(); hal_serial_init(115200); hal_pin_mode(13,1);
-    int ticks=0;
+    long ticks=0;
     for(;;){
         if(ticks%30==0){
             const char* msg="tick "; for(const char*p=msg;*p;p++) hal_serial_write(*p);
@@ -12,7 +12,7 @@ int main(void){
             const char* s2="s\r\n"; for(const char*p=s2;*p;p++) hal_serial_write(*p);
         }
         /* LED task */
-        static int led_on=0, led_start=0;
+        static int led_on=0; long led_start=0;
         if(!led_on && ticks%60==0 && ticks>0){
             hal_gpio_write(13,1);
             led_on=1; led_start=ticks;
