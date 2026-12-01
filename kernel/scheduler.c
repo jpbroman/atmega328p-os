@@ -12,3 +12,11 @@ int os_task_create(task_fn_t fn,void*arg,uint8_t*stack,uint32_t sz,int priority)
 static int pick_next(void){ int b=-1; for(int i=0;i<ntasks;i++){ if(!tasks[i].active) continue; if(b==-1||tasks[i].priority>tasks[b].priority) b=i;} return b;}
 void os_start(void){ hal_timer_init(1000); current=pick_next(); tasks[current].fn(tasks[current].arg); }
 void os_yield(void){ int n=pick_next(); if(n!=current){ os_current_sp=tasks[current].sp; os_next_sp=tasks[n].sp; current=n; } }
+
+void os_schedule(void){
+    static int idx=0;
+    idx=(idx+1)%ntasks;
+    os_current_sp=tasks[current].sp;
+    os_next_sp=tasks[idx].sp;
+    current=idx;
+}
