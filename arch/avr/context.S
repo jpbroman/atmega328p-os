@@ -1,5 +1,5 @@
-.global TIMER0_COMPA_vect
-TIMER0_COMPA_vect:
+.global TIMER1_COMPA_vect
+TIMER1_COMPA_vect:
     push r0
     in r0, 0x3f
     push r0

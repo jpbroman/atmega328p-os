@@ -27,10 +27,10 @@ void hal_eeprom_write(int addr, uint8_t val){ eeprom_write_byte((uint8_t*)addr, 
 void hal_init(void){}
 void hal_timer_init(uint32_t hz){
     (void)hz;
-    TCCR0A = (1<<WGM01);
-    OCR0A = 249;
-    TIMSK0 = (1<<OCIE0A);
-    TCCR0B = (1<<CS01)|(1<<CS00);
+    TCCR1B = (1<<WGM12);
+    OCR1A = 2499;
+    TIMSK1 = (1<<OCIE1A);
+    TCCR1B |= (1<<CS11)|(1<<CS10);
     sei();
 }
 
