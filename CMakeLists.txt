@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(rtos C ASM)
+add_compile_options(-mmcu=atmega328p -DF_CPU=16000000UL)
+add_link_options(-mmcu=atmega328p)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/kernel ${CMAKE_CURRENT_SOURCE_DIR}/hal)
 file(GLOB SRC kernel/*.c hal/*.c arch/*/*.S examples/*.c)
 add_executable(rtos.elf ${SRC})
