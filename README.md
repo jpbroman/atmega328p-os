@@ -59,5 +59,6 @@ avrdude -c arduino -p m328p -P /dev/ttyACM0 -U flash:w:build/rtos.elf:e
 
 ## Seriell utskrift
 
-Exemplet skriver också `tick 0s`, `tick 30s` osv. samt `LED on` och `LED off`
-på UART med 115200 baud.
+Uppgift 1 körs först vid 30 sekunder och därefter var 30:e sekund. Exemplet
+skriver `tick 30s`, `tick 60s` osv. samt `LED on` och `LED off` på UART med
+115200 baud.

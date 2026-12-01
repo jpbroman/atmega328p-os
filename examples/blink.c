@@ -27,12 +27,13 @@ static void serial_print_number(uint32_t value){
 
 /* Uppgift 1: skriv en tick var 30:e sekund. */
 static void task1_tick(uint32_t now){
-    static uint32_t next_tick = 0;
+    static uint32_t next_tick = TICK_INTERVAL_MS;
 
     if((int32_t)(now - next_tick) >= 0){
+        uint32_t tick_time = next_tick;
         next_tick += TICK_INTERVAL_MS;
         serial_print("tick ");
-        serial_print_number(next_tick - TICK_INTERVAL_MS);
+        serial_print_number(tick_time / 1000UL);
         serial_print("s\r\n");
     }
 }
