@@ -9,3 +9,7 @@ void hal_gpio_write(int pin, int val){ if(val) PORTB |= (1<<pin); else PORTB &= 
 void hal_serial_init(int baud){ (void)baud; }
 int hal_serial_read(void){ return -1; }
 void hal_serial_write(char c){ (void)c; }
+
+#include <avr/eeprom.h>
+uint8_t hal_eeprom_read(int addr){ return eeprom_read_byte((const uint8_t*)addr); }
+void hal_eeprom_write(int addr, uint8_t val){ eeprom_write_byte((uint8_t*)addr, val); }
