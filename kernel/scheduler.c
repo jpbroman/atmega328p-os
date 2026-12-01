@@ -16,7 +16,6 @@ void os_yield(void){ int n=pick_next(); if(n!=current){ os_current_sp=tasks[curr
 void os_schedule(void){
     static int idx=0;
     idx=(idx+1)%ntasks;
-    os_current_sp=tasks[current].sp;
     os_next_sp=tasks[idx].sp;
     current=idx;
 }
