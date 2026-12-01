@@ -1,4 +1,4 @@
-# Tiny preemptive RTOS for NodeMCU (ESP8266)
+# Tiny preemptive RTOS for ATmega328P (ESP8266)
 
 ## Build
 Requires Xtensa toolchain (esp-open-sdk) and esptool.
@@ -12,4 +12,4 @@ xtensa-lx106-elf-objcopy -O binary build/rtos.elf build/rtos.bin
 ```sh
 esptool.py --port /dev/ttyUSB0 write_flash 0x0 build/rtos.bin
 ```
-Then reset NodeMCU.
+Then reset ATmega328P.
