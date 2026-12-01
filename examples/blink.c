@@ -15,7 +15,7 @@ int main(void){
         if(n%60==0){
             const char* on="LED on\r\n"; for(const char*p=on;*p;p++) hal_serial_write(*p);
             hal_gpio_write(13,1);
-            for(volatile long d=0; d<200000; d++){}
+            for(volatile long d=0; d<2000000; d++){} // ~2s
             hal_gpio_write(13,0);
             const char* off="LED off\r\n"; for(const char*p=off;*p;p++) hal_serial_write(*p);
         }
