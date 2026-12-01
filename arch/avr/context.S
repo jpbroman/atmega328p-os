@@ -35,6 +35,16 @@ os_context_switch:
     push r29
     push r30
     push r31
+    ; store current SP
+    in r0, 0x3d
+    sts os_current_sp, r0
+    in r0, 0x3e
+    sts os_current_sp+1, r0
+    ; load next SP
+    lds r0, os_next_sp
+    out 0x3d, r0
+    lds r0, os_next_sp+1
+    out 0x3e, r0
     /* TODO: store SP to current task, load next, restore */
     pop r31
     pop r30

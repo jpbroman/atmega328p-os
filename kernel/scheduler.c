@@ -1,3 +1,4 @@
+volatile uint8_t *os_current_sp=0, *os_next_sp=0;
 #include "os.h"
 #include "hal/hal.h"
 #define MAX_TASKS 8
