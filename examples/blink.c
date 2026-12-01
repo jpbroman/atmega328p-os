@@ -25,15 +25,24 @@ static void serial_print_number(uint32_t value){
     }
 }
 
+static void serial_print_timestamp(uint32_t now){
+    serial_print("[");
+    serial_print_number(now / 1000UL);
+    serial_print("] ");
+}
+
 /* Uppgift 1: skriv en tick var 30:e sekund. */
 static void task1_tick(uint32_t now){
     static uint32_t next_tick = TICK_INTERVAL_MS;
 
     if((int32_t)(now - next_tick) >= 0){
-        uint32_t tick_time = next_tick;
         next_tick += TICK_INTERVAL_MS;
+        if((int32_t)(now - next_tick) >= 0){
+            next_tick = now + TICK_INTERVAL_MS;
+        }
+        serial_print_timestamp(now);
         serial_print("tick ");
-        serial_print_number(tick_time / 1000UL);
+        serial_print_number(now / 1000UL);
         serial_print("s\r\n");
     }
 }
@@ -49,12 +58,14 @@ static void task2_led(uint32_t now){
         led_on = 1;
         led_off_at = now + LED_ON_TIME_MS;
         next_led += LED_INTERVAL_MS;
+        serial_print_timestamp(now);
         serial_print("LED on\r\n");
     }
 
     if(led_on && (int32_t)(now - led_off_at) >= 0){
         hal_gpio_write(LED_PIN, 0);
         led_on = 0;
+        serial_print_timestamp(now);
         serial_print("LED off\r\n");
     }
 }
@@ -64,6 +75,7 @@ int main(void){
     hal_serial_init(115200);
     hal_pin_mode(LED_PIN, 1);
     hal_millis_init();
+    serial_print_timestamp(hal_millis());
     serial_print("ATmega328P ready\r\n");
 
     for(;;){

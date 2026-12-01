@@ -59,6 +59,19 @@ avrdude -c arduino -p m328p -P /dev/ttyACM0 -U flash:w:build/rtos.elf:e
 
 ## Seriell utskrift
 
-Uppgift 1 körs först vid 30 sekunder och därefter var 30:e sekund. Exemplet
-skriver `ATmega328P ready` vid start och därefter `tick 30s`, `tick 60s` osv.
-samt `LED on` och `LED off` på UART med 115200 baud.
+Uppgift 1 körs först vid 30 sekunder och därefter var 30:e sekund. Varje
+seriellt meddelande innehåller faktisk upptid i sekund:
+
+```text
+[0] ATmega328P ready
+[30] tick 30s
+[60] tick 60s
+[60] LED on
+[62] LED off
+[90] tick 90s
+[120] tick 120s
+[120] LED on
+[122] LED off
+```
+
+UART använder 115200 baud, 8 databitar, ingen paritet och 1 stoppbit.
