@@ -1,0 +1,4 @@
+/home/peter/RiderProjects/LTU/HomeExam/ATmega328P/build/CMakeFiles/rtos.elf.dir
+/home/peter/RiderProjects/LTU/HomeExam/ATmega328P/build/CMakeFiles/deploy.dir
+/home/peter/RiderProjects/LTU/HomeExam/ATmega328P/build/CMakeFiles/edit_cache.dir
+/home/peter/RiderProjects/LTU/HomeExam/ATmega328P/build/CMakeFiles/rebuild_cache.dir
