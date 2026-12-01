@@ -5,8 +5,6 @@ int main(void){
     int ticks=0;
     int led_on=0, led_start=0;
     for(;;){
-        /* Task1 */
-        const char* t1="Task1\r\n"; for(const char*p=t1;*p;p++) hal_serial_write(*p);
         if(ticks%30==0){
             const char* msg="tick "; for(const char*p=msg;*p;p++) hal_serial_write(*p);
             int t=ticks; char buf[12]; int i=0;
@@ -15,8 +13,6 @@ int main(void){
             while(i>0) hal_serial_write(buf[--i]);
             const char* s2="s\r\n"; for(const char*p=s2;*p;p++) hal_serial_write(*p);
         }
-        /* Task2 */
-        const char* t2="Task2\r\n"; for(const char*p=t2;*p;p++) hal_serial_write(*p);
         if(!led_on && ticks%60==0 && ticks>0){
             hal_gpio_write(13,1);
             led_on=1; led_start=ticks;
@@ -28,7 +24,7 @@ int main(void){
             const char* off="LED off\r\n"; for(const char*p=off;*p;p++) hal_serial_write(*p);
         }
         ticks++;
-        for(volatile long d=0; d<500000; d++){} // ~?
+        for(volatile long d=0; d<500000; d++){}
     }
     return 0;
 }
