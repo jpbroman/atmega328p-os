@@ -1,3 +1,4 @@
+#include <avr/interrupt.h>
 #include "hal.h"
 #include <avr/io.h>
 void hal_pin_mode(int pin, int mode){
@@ -24,4 +25,13 @@ uint8_t hal_eeprom_read(int addr){ return eeprom_read_byte((const uint8_t*)addr)
 void hal_eeprom_write(int addr, uint8_t val){ eeprom_write_byte((uint8_t*)addr, val); }
 
 void hal_init(void){}
-void hal_timer_init(uint32_t hz){ (void)hz; }
+void hal_timer_init(uint32_t hz){
+    (void)hz;
+    TCCR0A = (1<<WGM01);
+    OCR0A = 249;
+    TIMSK0 = (1<<OCIE0A);
+    TCCR0B = (1<<CS01)|(1<<CS00);
+    sei();
+}
+
+ISR(TIMER0_COMPA_vect){ /* trigger context switch */ }
