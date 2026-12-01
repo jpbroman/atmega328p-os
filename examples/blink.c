@@ -64,6 +64,7 @@ int main(void){
     hal_serial_init(115200);
     hal_pin_mode(LED_PIN, 1);
     hal_millis_init();
+    serial_print("ATmega328P ready\r\n");
 
     for(;;){
         uint32_t now = hal_millis();

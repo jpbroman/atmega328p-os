@@ -10,7 +10,8 @@ void hal_gpio_write(int pin, int val){ int p=(pin==13)?5:pin; if(val) PORTB |= (
 void hal_serial_init(uint32_t baud){
     if(baud == 0) return;
 
-    uint16_t ubrr = (uint16_t)(F_CPU / (16UL * baud) - 1);
+    uint32_t divisor = 16UL * baud;
+    uint16_t ubrr = (uint16_t)((F_CPU + divisor / 2) / divisor - 1);
     UBRR0H = (uint8_t)(ubrr >> 8);
     UBRR0L = (uint8_t)ubrr;
     UCSR0B = (1<<TXEN0);
