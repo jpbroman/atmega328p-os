@@ -12,6 +12,7 @@ static void tick_task(void* arg){
             const char* s2="s\r\n"; for(const char*p=s2;*p;p++) hal_serial_write(*p);
         }
         n++;
+        for(volatile long d=0; d<50000; d++){}
         os_yield();
     }
 }
