@@ -13,3 +13,6 @@ void hal_serial_write(char c){ (void)c; }
 #include <avr/eeprom.h>
 uint8_t hal_eeprom_read(int addr){ return eeprom_read_byte((const uint8_t*)addr); }
 void hal_eeprom_write(int addr, uint8_t val){ eeprom_write_byte((uint8_t*)addr, val); }
+
+void hal_init(void){}
+void hal_timer_init(uint32_t hz){ (void)hz; }
