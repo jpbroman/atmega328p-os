@@ -6,7 +6,7 @@ int main(void){
     int n=0;
     for(;;){
         hal_gpio_write(13,1);
-        for(volatile long d=0; d<50000; d++){}
+        for(volatile long d=0; d<300000; d++){} // ~3s
         hal_gpio_write(13,0);
         /* tick every 30s (approx) */
         if((n%30)==0){
@@ -18,7 +18,7 @@ int main(void){
             const char* s2="s\r\n"; for(const char*p=s2;*p;p++) hal_serial_write(*p);
         }
         n++;
-        for(volatile long d=0; d<50000; d++){}
+        for(volatile long d=0; d<300000; d++){} // ~3s
     }
     return 0;
 }
