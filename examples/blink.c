@@ -28,7 +28,7 @@ int main(void){
             const char* off="LED off\r\n"; for(const char*p=off;*p;p++) hal_serial_write(*p);
         }
         ticks++;
-        for(volatile long d=0; d<50000; d++){}
+        for(volatile long d=0; d<500000; d++){} // ~?
     }
     return 0;
 }
