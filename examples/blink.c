@@ -12,7 +12,7 @@ int main(void){
             const char* s2="s\r\n"; for(const char*p=s2;*p;p++) hal_serial_write(*p);
         }
         ticks++;
-        for(volatile long d=0; d<500000; d++){}
+        for(volatile long d=0; d<100000; d++){}
     }
     return 0;
 }
