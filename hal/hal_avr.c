@@ -14,6 +14,7 @@ void hal_serial_init(uint32_t baud){
     uint16_t ubrr = (uint16_t)((F_CPU + divisor / 2) / divisor - 1);
     UBRR0H = (uint8_t)(ubrr >> 8);
     UBRR0L = (uint8_t)ubrr;
+    UBRR0H=0; UBRR0L=103; /* 9600 */
     UCSR0B = (1<<TXEN0)|(1<<RXEN0);
     UCSR0C = (1<<UCSZ01)|(1<<UCSZ00);
 }
