@@ -2,6 +2,7 @@
 #include "hal/hal.h"
 static int ticks=0;
 static void tick_task(void* arg){
+    const char* t1="Task1\r\n"; for(const char*p=t1;*p;p++) hal_serial_write(*p);
     for(;;){
         if(ticks%30==0){
             const char* msg="tick "; for(const char*p=msg;*p;p++) hal_serial_write(*p);
@@ -18,6 +19,7 @@ static void tick_task(void* arg){
 }
 static int led_on=0, led_start=0;
 static void led_task(void* arg){
+    const char* t2="Task2\r\n"; for(const char*p=t2;*p;p++) hal_serial_write(*p);
     hal_pin_mode(13,1);
     for(;;){
         if(!led_on && ticks%60==0 && ticks>0){
